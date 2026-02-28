@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SenSiBanetCI — YouTube Sentiment Analyzer</title>
+    <meta
+      name="description"
+      content="Analisis sentiment komentar YouTube secara profesional dengan AI berbasis keyword"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <!-- ─── HEADER ──────────────────────────────────────────────────────────── -->
+    <header class="header">
+      <div class="header-inner">
+        <a class="logo" href="#">
+          <div class="logo-icon">⬡</div>
+          <div class="logo-text">SENSI<span>BANET CI</span></div>
+        </a>
+        <span class="header-badge">SENTIMENT ANALYZER v1.0</span>
+      </div>
+    </header>
+
+    <!-- ─── HERO ─────────────────────────────────────────────────────────────── -->
+    <section class="hero">
+      <div class="hero-eyebrow">// POWERED BY YOUTUBE API</div>
+      <h1 class="hero-title">
+        ANALYTIC<br />WHAT PEOPLE<br /><span class="highlight"
+          >REALLY FEEL</span
+        >
+      </h1>
+      <p class="hero-sub">
+        Analisis sentiment komentar YouTube secara mendalam <br />
+        dari teks manual, gambar OCR, hingga langsung dari API YouTube.
+      </p>
+    </section>
+
+    <!-- ─── MODE TABS ─────────────────────────────────────────────────────────── -->
+    <main class="mode-section">
+      <div class="mode-tabs" role="tablist">
+        <button
+          class="tab-btn active"
+          data-tab="manual"
+          role="tab"
+          aria-selected="true"
+        >
+          <span class="tab-icon">✏️</span> Manual Input
+        </button>
+        <button class="tab-btn" data-tab="ocr" role="tab" aria-selected="false">
+          <span class="tab-icon">🖼️</span> Image OCR
+        </button>
+        <button
+          class="tab-btn"
+          data-tab="youtube"
+          role="tab"
+          aria-selected="false"
+        >
+          <span class="tab-icon">🔗</span> YouTube Link
+        </button>
+      </div>
+
+      <!-- ══════════════ PANEL 1: MANUAL ══════════════ -->
+      <div class="panel active" id="panel-manual" role="tabpanel">
+        <div class="two-col" style="align-items: start">
+          <!-- Input Card -->
+          <div class="card">
+            <div class="card-title">✏️ Input Komentar</div>
+            <div class="card-subtitle">
+              Ketik atau paste komentar untuk dianalisis
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="manual-input">Teks Komentar</label>
+              <textarea
+                class="form-textarea"
+                id="manual-input"
+                placeholder="Contoh: Video ini sangat bagus dan informatif! Saya sangat suka penjelasannya yang detail dan mudah dipahami..."
+                style="min-height: 180px"
+              ></textarea>
+            </div>
+
+            <div style="display: flex; gap: 10px">
+              <button
+                class="btn btn-primary"
+                id="btn-analyze-manual"
+                style="flex: 1"
+              >
+                Analisis Sentiment →
+              </button>
+              <button class="btn btn-ghost" id="btn-clear-manual">🗑️</button>
+            </div>
+
+            <!-- Contoh cepat -->
+            <div style="margin-top: 1.2rem">
+              <div
+                style="
+                  font-size: 0.75rem;
+                  color: var(--text-muted);
+                  margin-bottom: 0.6rem;
+                  text-transform: uppercase;
+                  letter-spacing: 1px;
+                "
+              >
+                Contoh Cepat
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                <button
+                  class="btn btn-ghost"
+                  style="font-size: 0.75rem; padding: 6px 12px"
+                  onclick="
+                    document.getElementById('manual-input').value =
+                      'Video ini sangat bagus dan informatif! Saya sangat suka kontennya.'
+                  "
+                >
+                  😊 Positif
+                </button>
+                <button
+                  class="btn btn-ghost"
+                  style="font-size: 0.75rem; padding: 6px 12px"
+                  onclick="
+                    document.getElementById('manual-input').value =
+                      'Konten ini sangat membosankan dan buang-buang waktu. Tidak berguna sama sekali.'
+                  "
+                >
+                  😠 Negatif
+                </button>
+                <button
+                  class="btn btn-ghost"
+                  style="font-size: 0.75rem; padding: 6px 12px"
+                  onclick="
+                    document.getElementById('manual-input').value =
+                      'Saya sudah menonton video ini. Ini adalah video tentang teknologi.'
+                  "
+                >
+                  😐 Netral
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Result Card -->
+          <div>
+            <div class="results-wrapper" id="manual-results">
+              <div class="section-divider">
+                <span class="divider-label">HASIL ANALISIS</span>
+                <div class="divider-line"></div>
+              </div>
+              <div id="manual-result-output"></div>
+            </div>
+
+            <div
+              id="manual-placeholder"
+              style="
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                min-height: 300px;
+                color: var(--text-muted);
+                text-align: center;
+                gap: 1rem;
+              "
+            >
+              <div style="font-size: 3rem; opacity: 0.4">📊</div>
+              <div style="font-size: 0.875rem">
+                Hasil analisis akan muncul di sini
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════ PANEL 2: OCR ══════════════ -->
+      <div class="panel" id="panel-ocr" role="tabpanel">
+        <div class="two-col" style="align-items: start">
+          <!-- Upload Card -->
+          <div class="card">
+            <div class="card-title">🖼️ Image Upload</div>
+            <div class="card-subtitle">
+              Upload screenshot komentar untuk dianalisis otomatis
+            </div>
+
+            <div class="upload-zone" id="upload-zone">
+              <input type="file" id="file-input" accept="image/*" />
+              <div class="upload-icon">📷</div>
+              <div class="upload-title">Drag & drop gambar di sini</div>
+              <div class="upload-sub">
+                atau klik untuk memilih file (PNG, JPG, WEBP — maks 10MB)
+              </div>
+              <img class="upload-preview" id="img-preview" alt="Preview" />
+            </div>
+
+            <div class="ocr-progress" id="ocr-progress">
+              <div class="ocr-progress-bar">
+                <div
+                  class="ocr-progress-fill"
+                  id="ocr-progress-fill"
+                  style="width: 0%"
+                ></div>
+              </div>
+              <div class="ocr-progress-label" id="ocr-progress-label">
+                Mempersiapkan OCR...
+              </div>
+            </div>
+
+            <button
+              class="btn btn-primary btn-full"
+              id="btn-analyze-ocr"
+              style="margin-top: 1.2rem"
+              disabled
+            >
+              Ekstrak & Analisis →
+            </button>
+
+            <div
+              style="
+                margin-top: 1rem;
+                padding: 0.8rem;
+                background: var(--bg-surface);
+                border-radius: var(--radius-md);
+                border: 1px solid var(--border);
+              "
+            >
+              <div
+                style="
+                  font-size: 0.7rem;
+                  color: var(--text-muted);
+                  line-height: 1.6;
+                "
+              >
+                💡
+                <strong style="color: var(--text-secondary)">Tips:</strong>
+                Gunakan screenshot dengan teks yang jelas dan kontras tinggi
+                untuk hasil OCR terbaik. Mendukung Bahasa Indonesia dan Inggris.
+              </div>
+            </div>
+          </div>
+
+          <!-- OCR Result -->
+          <div>
+            <div class="results-wrapper" id="ocr-results">
+              <div class="section-divider">
+                <span class="divider-label">TEKS TERDETEKSI</span>
+                <div class="divider-line"></div>
+              </div>
+              <div class="ocr-text-box" id="ocr-text">
+                Teks dari gambar akan muncul di sini...
+              </div>
+
+              <div class="section-divider" style="margin-top: 1.5rem">
+                <span class="divider-label">HASIL ANALISIS</span>
+                <div class="divider-line"></div>
+              </div>
+              <div id="ocr-result-output"></div>
+            </div>
+
+            <div
+              id="ocr-placeholder"
+              style="
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                min-height: 300px;
+                color: var(--text-muted);
+                text-align: center;
+                gap: 1rem;
+              "
+            >
+              <div style="font-size: 3rem; opacity: 0.4">🖼️</div>
+              <div style="font-size: 0.875rem">
+                Upload gambar dan klik Ekstrak & Analisis
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════ PANEL 3: YOUTUBE ══════════════ -->
+      <div class="panel" id="panel-youtube" role="tabpanel">
+        <!-- Form -->
+        <div class="card" style="margin-bottom: 1.5rem">
+          <div class="card-title">🔗 YouTube Comment Analyzer</div>
+          <div class="card-subtitle">
+            Ambil dan analisis komentar langsung dari video YouTube via API
+          </div>
+
+          <!-- <div class="three-col">
+            <div class="form-group" style="margin-bottom: 0">
+              <label class="form-label" for="yt-api-key"
+                >YouTube Data API v3 Key</label
+              >
+              <input
+                type="password"
+                class="form-input"
+                id="yt-api-key"
+                placeholder="AIzaSy..."
+                autocomplete="off"
+              />
+            </div> -->
+            <div class="form-group" style="margin-bottom: 0">
+              <label class="form-label" for="yt-link"
+                >Link / URL Video YouTube</label
+              >
+              <input
+                type="text"
+                class="form-input"
+                id="yt-link"
+                placeholder="https://youtube.com/watch?v=..."
+              />
+            </div>
+            <div class="form-group" style="margin-bottom: 0">
+              <label class="form-label" for="yt-count">Jumlah Komentar</label>
+              <select class="form-select" id="yt-count">
+                <option value="20">20 komentar</option>
+                <option value="50" selected>50 komentar</option>
+                <option value="100">100 komentar</option>
+              </select>
+            </div>
+          </div>
+
+          <div
+            style="
+              margin-top: 1.2rem;
+              display: flex;
+              align-items: center;
+              gap: 1rem;
+              flex-wrap: wrap;
+            "
+          >
+            <button
+              class="btn btn-primary"
+              id="btn-analyze-yt"
+              style="min-width: 200px"
+            >
+              Analisis Sekarang →
+            </button>
+
+            <div class="loader" id="yt-loader">
+              <div class="spinner"></div>
+              <span class="loader-msg">Memproses...</span>
+            </div>
+          </div>
+
+          <div
+            style="
+              margin-top: 1rem;
+              padding: 0.8rem;
+              background: var(--bg-surface);
+              border-radius: var(--radius-md);
+              border: 1px solid var(--border);
+            "
+          >
+            <div
+              style="
+                font-size: 0.7rem;
+                color: var(--text-muted);
+                line-height: 1.6;
+              "
+            >
+              🔑
+              <strong style="color: var(--text-secondary)"
+                >Cara mendapatkan API Key:</strong
+              >
+              Buka
+              <a
+                href="https://console.cloud.google.com"
+                target="_blank"
+                style="color: var(--accent-primary)"
+                >Google Cloud Console</a
+              >
+              → Enable YouTube Data API v3 → Credentials → Create API Key. API
+              key disimpan hanya di browser Anda.
+            </div>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="results-wrapper" id="yt-results">
+          <div class="section-divider">
+            <span class="divider-label">INFO VIDEO</span>
+            <div class="divider-line"></div>
+          </div>
+          <div id="yt-video-info"></div>
+
+          <div class="section-divider">
+            <span class="divider-label">RINGKASAN SENTIMENT</span>
+            <div class="divider-line"></div>
+          </div>
+          <div id="yt-summary"></div>
+
+          <div class="section-divider">
+            <span class="divider-label">DISTRIBUSI CHART</span>
+            <div class="divider-line"></div>
+          </div>
+          <div id="yt-chart"></div>
+
+          <div class="section-divider">
+            <span class="divider-label">DAFTAR KOMENTAR</span>
+            <div class="divider-line"></div>
+          </div>
+
+          <div class="comments-header">
+            <div style="font-size: 0.8rem; color: var(--text-secondary)">
+              Filter berdasarkan sentiment:
+            </div>
+            <div class="comments-filter">
+              <button class="filter-btn active" data-filter="all">Semua</button>
+              <button class="filter-btn" data-filter="positive">
+                😊 Positif
+              </button>
+              <button class="filter-btn" data-filter="negative">
+                😠 Negatif
+              </button>
+              <button class="filter-btn" data-filter="neutral">
+                😐 Netral
+              </button>
+            </div>
+          </div>
+
+          <div class="comments-list" id="yt-comments-list"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ─── FOOTER ─────────────────────────────────────────────────────────── -->
+    <footer class="footer">
+      <div class="footer-text">
+        SentiVibe © 2025 — YouTube Sentiment Analyzer
+      </div>
+      <div
+        class="footer-text"
+        style="font-family: var(--font-mono); font-size: 0.7rem"
+      >
+        ENGINE: Keyword Lexicon (EN + ID) · OCR: Tesseract.js · API: YouTube
+        Data v3
+      </div>
+    </footer>
+
+    <!-- ─── TOAST CONTAINER ───────────────────────────────────────────────── -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- ─── SCRIPTS ───────────────────────────────────────────────────────── -->
+    <script type="module" src="js/app.js"></script>
+
+    <!-- Show/hide placeholder logic -->
+    <script>
+      const manualResults = document.getElementById("manual-results");
+      const manualPlaceholder = document.getElementById("manual-placeholder");
+      const ocrResults = document.getElementById("ocr-results");
+      const ocrPlaceholder = document.getElementById("ocr-placeholder");
+
+      const observer = new MutationObserver(() => {
+        if (manualResults)
+          manualPlaceholder.style.display = manualResults.classList.contains(
+            "show",
+          )
+            ? "none"
+            : "flex";
+        if (ocrResults)
+          ocrPlaceholder.style.display = ocrResults.classList.contains("show")
+            ? "none"
+            : "flex";
+      });
+
+      if (manualResults) observer.observe(manualResults, { attributes: true });
+      if (ocrResults) observer.observe(ocrResults, { attributes: true });
+    </script>
+  </body>
+</html>
